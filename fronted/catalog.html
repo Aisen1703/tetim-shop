@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Каталог</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="header"></div>
+
+  <main class="container catalog-page">
+    <div class="catalog-tree-layout">
+      <aside class="catalog-tree-sidebar">
+        <button class="tree-category active" data-category="accessories">
+          <span class="tree-plus">⊕</span>
+          <span class="tree-folder"></span>
+          <span>Аксессуары</span>
+        </button>
+
+        <button class="tree-category" data-category="sale">
+          <span class="tree-plus">⊕</span>
+          <span class="tree-folder"></span>
+          <span>Акционные товары</span>
+        </button>
+
+        <button class="tree-category" data-category="pants">
+          <span class="tree-plus">⊕</span>
+          <span class="tree-folder"></span>
+          <span>Брюки и Шорты</span>
+        </button>
+
+        <button class="tree-category" data-category="hats">
+          <span class="tree-plus">⊕</span>
+          <span class="tree-folder"></span>
+          <span>Головные уборы</span>
+        </button>
+
+        <button class="tree-category" data-category="hoodies">
+          <span class="tree-plus">⊕</span>
+          <span class="tree-folder"></span>
+          <span>Джемпера, свитшоты, толстовки</span>
+        </button>
+
+        <button class="tree-category" data-category="vests">
+          <span class="tree-plus">⊕</span>
+          <span class="tree-folder"></span>
+          <span>Жилеты</span>
+        </button>
+
+        <button class="tree-category" data-category="suits">
+          <span class="tree-plus">⊕</span>
+          <span class="tree-folder"></span>
+          <span>Костюмы, комплекты</span>
+        </button>
+
+        <button class="tree-category" data-category="jackets">
+          <span class="tree-plus">⊕</span>
+          <span class="tree-folder"></span>
+          <span>Пуховики, куртки, ветровки</span>
+        </button>
+
+        <button class="tree-category" data-category="shirts">
+          <span class="tree-plus">⊕</span>
+          <span class="tree-folder"></span>
+          <span>Рубашки</span>
+        </button>
+
+        <button class="tree-category" data-category="tshirts">
+          <span class="tree-plus">⊕</span>
+          <span class="tree-folder"></span>
+          <span>Футболки и Лонгсливы</span>
+        </button>
+      </aside>
+
+      <section class="catalog-tree-content">
+        <div class="catalog-tree-head">
+          <div>
+            <h1 id="catalog-title">Аксессуары</h1>
+            <p id="catalog-subtitle">Подкатегории и товары</p>
+          </div>
+        </div>
+
+        <div id="subcategory-block" class="subcategory-list-grid"></div>
+        <div id="catalog-products" class="products-grid"></div>
+      </section>
+    </div>
+  </main>
+<div id="footer"></div>
+
+<div id="auth-modal-root"></div>
+
+<script src="catalog.js "></script>
+<script src="header.js"></script>
+<script src="auth-modal.js"></script>
+<script src="auth-modal-loader.js"></script>
+
+</body>
+</html>

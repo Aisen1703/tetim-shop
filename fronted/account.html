@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Личный кабинет — TETIM</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div id="header"></div>
+
+  <main class="container account-page">
+    <div class="account-title-row">
+      <h1>ЛИЧНЫЙ КАБИНЕТ</h1>
+
+      <div class="account-top-actions">
+        <button id="admin-btn" class="btn btn-dark hidden" type="button">Админ-панель</button>
+        <button id="logout-btn" class="btn btn-light" type="button">Выйти</button>
+      </div>
+    </div>
+
+    <div class="account-layout">
+      <aside class="account-sidebar">
+        <button class="account-menu-link active" data-tab="profile" type="button">Мои данные</button>
+        <button class="account-menu-link" data-tab="orders" type="button">Мои заказы</button>
+        <button class="account-menu-link" data-tab="returns" type="button">Мои возвраты</button>
+        <button class="account-menu-link" data-tab="bonuses" type="button">Мои бонусы</button>
+        <button class="account-menu-link" data-tab="discounts" type="button">Мои скидки</button>
+        <button class="account-menu-link" data-tab="promos" type="button">Мои промокоды</button>
+        <button class="account-menu-link" data-tab="addresses" type="button">Адреса доставки</button>
+        <button class="account-menu-link" data-tab="notifications" type="button">Уведомления</button>
+        <button class="account-menu-link" data-tab="history" type="button">История просмотров</button>
+        <button class="account-menu-link" data-tab="subscriptions" type="button">Управление подписками</button>
+      </aside>
+
+      <section class="account-content">
+        <div class="account-panel active" id="tab-profile">
+          <h2>Мои данные</h2>
+
+          <div class="account-section">
+            <h3>Личная информация</h3>
+
+            <div class="account-form-grid">
+              <label class="account-field">
+                <span>Имя</span>
+                <input type="text" id="profile-name" />
+              </label>
+
+              <label class="account-field">
+                <span>Фамилия</span>
+                <input type="text" id="profile-lastname" />
+              </label>
+
+              <label class="account-field">
+                <span>Email</span>
+                <input type="email" id="profile-email" />
+              </label>
+
+              <label class="account-field">
+                <span>Телефон</span>
+                <input type="text" id="profile-phone" />
+              </label>
+
+              <label class="account-field">
+                <span>Дата рождения</span>
+                <input type="text" id="profile-birthday" placeholder="17.03.1998" />
+              </label>
+
+              <div class="account-field">
+                <span>Пол</span>
+                <div class="radio-group">
+                  <label><input type="radio" name="gender" value="male" checked /> Мужской</label>
+                  <label><input type="radio" name="gender" value="female" /> Женский</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="account-section">
+            <h3>Адрес</h3>
+
+            <div class="account-form-grid">
+              <label class="account-field">
+                <span>Город</span>
+                <input type="text" id="profile-city" placeholder="Якутск" />
+              </label>
+
+              <label class="account-field">
+                <span>Улица</span>
+                <input type="text" id="profile-street" placeholder="ул. Чкалова" />
+              </label>
+
+              <label class="account-field">
+                <span>Дом</span>
+                <input type="text" id="profile-house" />
+              </label>
+
+              <label class="account-field">
+                <span>Квартира</span>
+                <input type="text" id="profile-flat" />
+              </label>
+            </div>
+          </div>
+
+          <div class="account-actions">
+            <button class="btn btn-dark" id="save-profile-btn" type="button">Сохранить изменения</button>
+          </div>
+
+          <div id="profile-message" class="message hidden"></div>
+        </div>
+
+        <div class="account-panel" id="tab-orders">
+          <h2>Мои заказы</h2>
+          <div id="orders-block" class="account-list"></div>
+        </div>
+
+        <div class="account-panel" id="tab-returns">
+          <h2>Мои возвраты</h2>
+          <div class="empty-box">Возвратов пока нет</div>
+        </div>
+
+        <div class="account-panel" id="tab-bonuses">
+          <h2>Мои бонусы</h2>
+          <div class="empty-box">Бонусы пока не начислены</div>
+        </div>
+
+        <div class="account-panel" id="tab-discounts">
+          <h2>Мои скидки</h2>
+          <div class="empty-box">Персональные скидки пока не активированы</div>
+        </div>
+
+        <div class="account-panel" id="tab-promos">
+          <h2>Мои промокоды</h2>
+          <div class="empty-box">Активных промокодов нет</div>
+        </div>
+
+        <div class="account-panel" id="tab-addresses">
+          <h2>Адреса доставки</h2>
+          <div class="empty-box">Сохранённые адреса пока не добавлены</div>
+        </div>
+
+        <div class="account-panel" id="tab-notifications">
+          <h2>Уведомления</h2>
+          <div class="empty-box">Новых уведомлений нет</div>
+        </div>
+
+        <div class="account-panel" id="tab-history">
+          <h2>История просмотров</h2>
+          <div class="empty-box">История просмотров пока пуста</div>
+        </div>
+
+        <div class="account-panel" id="tab-subscriptions">
+          <h2>Управление подписками</h2>
+          <div class="empty-box">Настройки подписок будут здесь</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="header.js"></script>
+  <script src="footer.js"></script>
+  <script src="account.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<div class="auth-overlay hidden" id="auth-overlay">
+  <div class="auth-modal auth-modal-sport">
+    <button type="button" class="auth-close" id="auth-close-btn">✕</button>
+
+    <div class="auth-hero">
+      <div class="auth-hero-badge">TETIM ID</div>
+      <h2 id="auth-title">Вход или регистрация</h2>
+      <p id="auth-subtitle">
+        Войдите в аккаунт, чтобы быстрее оформлять заказы, смотреть историю покупок и получать персональные предложения.
+      </p>
+    </div>
+
+    <div class="auth-content">
+      <div class="auth-switcher">
+        <button type="button" class="auth-switcher-btn active" id="tab-login-btn">Вход</button>
+        <button type="button" class="auth-switcher-btn" id="tab-register-btn">Регистрация</button>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <label class="auth-field">
+          <span>Email</span>
+          <input type="email" id="login-email" placeholder="Введите email" required />
+        </label>
+
+        <label class="auth-field">
+          <span>Пароль</span>
+          <input type="password" id="login-password" placeholder="Введите пароль" required />
+        </label>
+
+        <button type="submit" class="auth-main-btn">Войти</button>
+      </form>
+
+      <form id="register-form" class="auth-form hidden">
+        <label class="auth-field">
+          <span>Имя</span>
+          <input type="text" id="register-name" placeholder="Введите имя" required />
+        </label>
+
+        <label class="auth-field">
+          <span>Email</span>
+          <input type="email" id="register-email" placeholder="Введите email" required />
+        </label>
+
+        <label class="auth-field">
+          <span>Телефон</span>
+          <input type="tel" id="register-phone" placeholder="+7 999 123 45 67" required />
+        </label>
+
+        <label class="auth-field">
+          <span>Пароль</span>
+          <input type="password" id="register-password" placeholder="Создайте пароль" required />
+        </label>
+
+        <button type="submit" class="auth-main-btn">Зарегистрироваться</button>
+      </form>
+
+      <div id="auth-message" class="auth-message hidden"></div>
+
+      </div>
+    </div>
+  </div>
+</div>

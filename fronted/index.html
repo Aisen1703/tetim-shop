@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>TETIM — Главная</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="header"></div>
+
+  <main>
+    <section class="hero-large">
+      <div class="container hero-large-grid">
+        <div class="hero-large-content">
+          <div class="hero-label">Новая коллекция</div>
+          <h1>Функциональная одежда для города, спорта и outdoor</h1>
+          <p>Структура сайта как у большого интернет-магазина: удобный каталог, отдельная корзина, подборки и категории.</p>
+<div class="hero-buttons">
+  <a href="catalog.html" class="btn btn-dark">Каталог</a>
+ <a href="custom-order.html" class="btn btn-dark">
+  Индивидуальный заказ
+</a>
+</div>
+        </div>
+<div class="hero-large-image hero-slider">
+  <div class="hero-slides" id="hero-slides">
+    <div class="hero-slide active">
+      <img src="assets/afisha1.jpg" alt="Слайд TETIM 1">
+    </div>
+    <div class="hero-slide">
+      <img src="assets/afisha2.jpg" alt="Слайд TETIM 2">
+    </div>
+    <div class="hero-slide">
+      <img src="assets/afish3.jpg" alt="Слайд TETIM 2">
+    </div>
+  </div>
+
+  <div class="hero-slider-dots">
+    <button class="hero-dot active" data-slide="0" type="button"></button>
+    <button class="hero-dot" data-slide="1" type="button"></button>
+  </div>
+</div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-title-row">
+          <h2>Популярные категории</h2>
+        </div>
+        <div class="promo-categories-grid">
+          <a href="catalog.html?category=sport" class="promo-category-card">Спортивные костюмы</a>
+          <a href="catalog.html?category=tshirts" class="promo-category-card">Футболки</a>
+          <a href="catalog.html?category=outdoor" class="promo-category-card">Outdoor</a>
+          <a href="catalog.html?category=team" class="promo-category-card">Командная форма</a>
+          <a href="catalog.html?category=hoodies" class="promo-category-card">Худи</a>
+          <a href="catalog.html?category=accessories" class="promo-category-card">Пуховики, куртки, ветровки</a>
+          <a href="catalog.html?category=accessories" class="promo-category-card">Рубашки</a>
+          <a href="catalog.html?category=accessories" class="promo-category-card">Футболки и Лонгсливы</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-title-row">
+          <h2>Хиты продаж</h2>
+          <a href="catalog.html" class="section-link">Смотреть все</a>
+        </div>
+        <div id="home-products" class="products-grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container promo-banner-grid">
+        <div class="wide-banner dark-banner">
+          <div>
+            <div class="hero-label">Для команд</div>
+            <h3>Пошив формы, мерча и комплектов под заказ</h3>
+            <p>Для клубов, организаций, спортивных мероприятий и корпоративных команд.</p>
+          </div>
+        </div>
+        <div class="wide-banner gold-banner">
+          <div>
+            <div class="hero-label hero-label-light">Спецпредложение</div>
+            <h3>Подборки и акции для сезонных коллекций</h3>
+            <p>На этой зоне можно выводить распродажи, новинки и специальные предложения.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-title-row">
+          <h2>Преимущества</h2>
+        </div>
+        <div class="advantages-grid-shop">
+          <div class="advantage-box">
+            <h3>Быстрая доставка</h3>
+            <p>Доставка по городу и удобное оформление заказа.</p>
+          </div>
+          <div class="advantage-box">
+            <h3>Удобная корзина</h3>
+            <p>Отдельная страница корзины и оформление заказа в одном месте.</p>
+          </div>
+          <div class="advantage-box">
+            <h3>Личный кабинет</h3>
+            <p>История заказов и профиль покупателя.</p>
+          </div>
+          <div class="advantage-box">
+            <h3>Интеграция с CRM</h3>
+            <p>Заказы можно передавать в amoCRM и дальше в 1С.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<div id="footer"></div>
+
+<div id="auth-modal-root"></div>
+
+<script src="header.js"></script>
+<script src="auth-modal.js"></script>
+<script src="auth-modal-loader.js"></script>
+</body>
+</html>
