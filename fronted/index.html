@@ -18,9 +18,11 @@
           <p>Структура сайта как у большого интернет-магазина: удобный каталог, отдельная корзина, подборки и категории.</p>
 <div class="hero-buttons">
   <a href="catalog.html" class="btn btn-dark">Каталог</a>
- <a href="custom-order.html" class="btn btn-dark">
+ 
+ <a href="custom-order.html" class="btn btn-custom-order">
   Индивидуальный заказ
 </a>
+
 </div>
         </div>
 <div class="hero-large-image hero-slider">
@@ -32,13 +34,21 @@
       <img src="assets/afisha2.jpg" alt="Слайд TETIM 2">
     </div>
     <div class="hero-slide">
-      <img src="assets/afish3.jpg" alt="Слайд TETIM 2">
+      <img src="assets/afisha3.jpg" alt="Слайд TETIM 3">
+    </div>
+    <div class="hero-slide">
+      <img src="assets/afisha4.jpg" alt="Слайд TETIM 4">
     </div>
   </div>
+
+  <button class="hero-arrow hero-arrow-prev" type="button">‹</button>
+  <button class="hero-arrow hero-arrow-next" type="button">›</button>
 
   <div class="hero-slider-dots">
     <button class="hero-dot active" data-slide="0" type="button"></button>
     <button class="hero-dot" data-slide="1" type="button"></button>
+    <button class="hero-dot" data-slide="2" type="button"></button>
+    <button class="hero-dot" data-slide="3" type="button"></button>
   </div>
 </div>
     </section>
@@ -97,12 +107,12 @@
         </div>
         <div class="advantages-grid-shop">
           <div class="advantage-box">
-            <h3>Быстрая доставка</h3>
+            <h3></h3>
             <p>Доставка по городу и удобное оформление заказа.</p>
           </div>
           <div class="advantage-box">
-            <h3>Удобная корзина</h3>
-            <p>Отдельная страница корзины и оформление заказа в одном месте.</p>
+            <h3>Кэшбек</h3>
+            <p>Теперь вы получаете 5% кэшбэка баллами с каждого оплаченного заказа и можете оплатить ими до 100% следующего заказа.</p>
           </div>
           <div class="advantage-box">
             <h3>Личный кабинет</h3>
@@ -124,5 +134,76 @@
 <script src="header.js"></script>
 <script src="auth-modal.js"></script>
 <script src="auth-modal-loader.js"></script>
+<script src="footer.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const slideEls = document.querySelectorAll('.hero-slide');
+  const slideImgs = document.querySelectorAll('.hero-slide img');
+  const dots = document.querySelectorAll('.hero-dot');
+  const prevBtn = document.querySelector('.hero-arrow-prev');
+  const nextBtn = document.querySelector('.hero-arrow-next');
+  const container = document.querySelector('.hero-large-image');
+
+  let currentSlide = 0;
+  let sliderTimer;
+
+  const slideColors = [
+    '#d8c900',
+    '#4aa7d8',
+    '#d88422',
+    '#b26722'
+  ];
+
+  function showSlide(index) {
+    slideEls.forEach(slide => slide.classList.remove('active'));
+    dots.forEach(dot => dot.classList.remove('active'));
+
+    slideEls[index].classList.add('active');
+    dots[index].classList.add('active');
+
+    container.style.background = `
+  linear-gradient(135deg, ${slideColors[index]}22, ${slideColors[index]}66)
+`;
+    currentSlide = index;
+  }
+
+  function nextSlide() {
+    showSlide((currentSlide + 1) % slideEls.length);
+  }
+
+  function prevSlide() {
+    showSlide((currentSlide - 1 + slideEls.length) % slideEls.length);
+  }
+
+  function startSlider() {
+    sliderTimer = setInterval(nextSlide, 30000);
+  }
+
+  function resetSlider() {
+    clearInterval(sliderTimer);
+    startSlider();
+  }
+
+  nextBtn.addEventListener('click', () => {
+    nextSlide();
+    resetSlider();
+  });
+
+  prevBtn.addEventListener('click', () => {
+    prevSlide();
+    resetSlider();
+  });
+
+  dots.forEach((dot, index) => {
+    dot.addEventListener('click', () => {
+      showSlide(index);
+      resetSlider();
+    });
+  });
+
+  showSlide(0);
+  startSlider();
+});
+</script>
 </body>
 </html>

@@ -1,12 +1,9 @@
 const API_URL = 'http://localhost:4000/api';
 
 let products = [];
+let searchTimeout = null;
 
 const productsEl = document.getElementById('home-products');
-const cartCountEl = document.getElementById('cart-count');
-const searchInput = document.getElementById('search-input');
-
-let searchTimeout = null;
 
 /* =========================
    КОРЗИНА
@@ -22,21 +19,23 @@ function saveCart(cart) {
 
 function updateCartCount() {
   const cart = getCart();
-  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
-  if (cartCountEl) cartCountEl.textContent = String(count);
+  const count = cart.reduce((sum, item) => sum + Number(item.quantity || 0), 0);
+
+  const cartCountEl = document.getElementById('cart-count');
+  if (cartCountEl) {
+    cartCountEl.textContent = String(count);
+  }
+
+  if (typeof window.updateCartCount === 'function' && window.updateCartCount !== updateCartCount) {
+    window.updateCartCount();
+  }
 }
 
-/* =========================
-   ФОРМАТ ЦЕНЫ
-========================= */
-
-function formatPrice(value) {
-  return `${Number(value).toLocaleString('ru-RU')} ₽`;
+function getCartItemQuantity(productId) {
+  const cart = getCart();
+  const item = cart.find(item => Number(item.id) === Number(productId));
+  return item ? Number(item.quantity) : 0;
 }
-
-/* =========================
-   ДОБАВИТЬ В КОРЗИНУ
-========================= */
 
 function addToCart(productId) {
   const product = products.find(item => Number(item.id) === Number(productId));
@@ -46,10 +45,10 @@ function addToCart(productId) {
   const existing = cart.find(item => Number(item.id) === Number(productId));
 
   if (existing) {
-    existing.quantity += 1;
+    existing.quantity = Number(existing.quantity) + 1;
   } else {
     cart.push({
-      id: product.id,
+      id: Number(product.id),
       name: product.name,
       price: Number(product.price),
       quantity: 1
@@ -58,11 +57,59 @@ function addToCart(productId) {
 
   saveCart(cart);
   updateCartCount();
+  renderProducts();
   showToast(`Добавлено: ${product.name}`);
 }
 
+function increaseCartItem(productId) {
+  addToCart(productId);
+}
+
+function decreaseCartItem(productId) {
+  const cart = getCart();
+  const existing = cart.find(item => Number(item.id) === Number(productId));
+
+  if (!existing) return;
+
+  existing.quantity = Number(existing.quantity) - 1;
+
+  const updatedCart = cart.filter(item => Number(item.quantity) > 0);
+
+  saveCart(updatedCart);
+  updateCartCount();
+  renderProducts();
+}
+
+function renderCartAction(productId) {
+  const quantity = getCartItemQuantity(productId);
+
+  if (quantity > 0) {
+    return `
+      <div class="cart-stepper">
+        <button type="button" onclick="decreaseCartItem(${Number(productId)})">−</button>
+        <span>${quantity} шт.</span>
+        <button type="button" onclick="increaseCartItem(${Number(productId)})">+</button>
+      </div>
+    `;
+  }
+
+  return `
+    <button class="add-cart-btn" type="button" onclick="addToCart(${Number(productId)})">
+      В корзину
+    </button>
+  `;
+}
+
 /* =========================
-   ЗАГРУЗКА ТОВАРОВ (С ПОИСКОМ)
+   ФОРМАТ ЦЕНЫ
+========================= */
+
+function formatPrice(value) {
+  return `${Number(value || 0).toLocaleString('ru-RU')} ₽`;
+}
+
+/* =========================
+   ЗАГРУЗКА ТОВАРОВ
 ========================= */
 
 async function loadProducts(search = '') {
@@ -82,9 +129,9 @@ async function loadProducts(search = '') {
 
     products = data.products || [];
     renderProducts();
-
   } catch (error) {
     console.error(error);
+
     if (productsEl) {
       productsEl.innerHTML = '<p>Не удалось загрузить товары</p>';
     }
@@ -105,42 +152,53 @@ function renderProducts() {
 
   productsEl.innerHTML = products.slice(0, 8).map(product => `
     <article class="product-card">
-      <div class="product-image-wrap">
-        <img class="product-image" src="${product.image_url || 'https://placehold.co/600x720?text=No+Image'}" alt="${product.name}">
-      </div>
-      <div class="product-body">
-        <div class="product-category">${product.category || ''}</div>
-        <div class="product-title">${product.name}</div>
-        <div class="product-desc">${product.description || ''}</div>
-        <div class="product-meta">
-          <div class="product-price">${formatPrice(product.price)}</div>
-          <div class="product-size">${product.sizes || ''}</div>
-        </div>
-        <div class="product-actions">
-          <button onclick="addToCart(${product.id})">В корзину</button>
-        </div>
-      </div>
-    </article>
+  <a href="product.html?id=${product.id}" class="product-card-link">
+    <div class="product-image-wrap">
+      <img
+        class="product-image"
+        src="${product.image_url || 'https://placehold.co/600x720?text=No+Image'}"
+        alt="${product.name || 'Товар'}"
+      >
+    </div>
+  </a>
+
+  <div class="product-body">
+    <a href="product.html?id=${product.id}" class="product-card-link">
+      <div class="product-category">${product.category || ''}</div>
+      <div class="product-title">${product.name || ''}</div>
+      <div class="product-desc">${product.description || ''}</div>
+    </a>
+
+    <div class="product-meta">
+      <div class="product-price">${formatPrice(product.price)}</div>
+      <div class="product-size">${product.sizes || ''}</div>
+    </div>
+
+    <div class="product-actions">
+      ${renderCartAction(product.id)}
+    </div>
+  </div>
+</article>
   `).join('');
 }
 
 /* =========================
-   ПОИСК
+   ПОИСК В ШАПКЕ
 ========================= */
 
-if (searchInput) {
-  searchInput.addEventListener('input', (e) => {
-    const value = e.target.value.trim();
+document.addEventListener('input', (event) => {
+  if (!event.target.matches('#search-input')) return;
 
-    clearTimeout(searchTimeout);
-    searchTimeout = setTimeout(() => {
-      loadProducts(value);
-    }, 300);
-  });
-}
+  const value = event.target.value.trim();
+
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(() => {
+    loadProducts(value);
+  }, 300);
+});
 
 /* =========================
-   TOAST (УВЕДОМЛЕНИЕ)
+   TOAST
 ========================= */
 
 function showToast(text) {
@@ -161,39 +219,14 @@ function showToast(text) {
 }
 
 /* =========================
-   АВТОРИЗАЦИЯ В ШАПКЕ
+   СЛАЙДЕР
 ========================= */
 
-function updateHeaderAuth() {
-  const user = JSON.parse(localStorage.getItem('user') || 'null');
-  const loginBtn = document.getElementById('login-btn');
-  const accountMini = document.getElementById('account-mini');
-  const accountMiniName = document.getElementById('account-mini-name');
-
-  if (!loginBtn || !accountMini) return;
-
-  if (user) {
-    loginBtn.classList.add('hidden');
-    accountMini.classList.remove('hidden');
-    accountMiniName.textContent = user.name || 'Пользователь';
-  } else {
-    loginBtn.classList.remove('hidden');
-    accountMini.classList.add('hidden');
-  }
-}
-
-/* =========================
-   ИНИЦИАЛИЗАЦИЯ
-========================= */
-
-window.addToCart = addToCart;
-
-loadProducts();
-updateCartCount();
-updateHeaderAuth();
 function initHeroSlider() {
   const slides = document.querySelectorAll('.hero-slide');
   const dots = document.querySelectorAll('.hero-dot');
+  const prevBtn = document.querySelector('.hero-arrow-prev');
+  const nextBtn = document.querySelector('.hero-arrow-next');
 
   if (!slides.length || !dots.length) return;
 
@@ -217,25 +250,53 @@ function initHeroSlider() {
     showSlide(nextIndex);
   }
 
-  function startSlider() {
-    intervalId = setInterval(nextSlide, 3500);
+  function prevSlide() {
+    const prevIndex = (currentIndex - 1 + slides.length) % slides.length;
+    showSlide(prevIndex);
   }
 
-  function resetSlider() {
+  function startSlider() {
     clearInterval(intervalId);
-    startSlider();
+    intervalId = setInterval(nextSlide, 3500);
   }
 
   dots.forEach((dot, index) => {
     dot.addEventListener('click', () => {
       showSlide(index);
-      resetSlider();
+      startSlider();
     });
   });
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      nextSlide();
+      startSlider();
+    });
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      prevSlide();
+      startSlider();
+    });
+  }
 
   showSlide(0);
   startSlider();
 }
 
+/* =========================
+   ГЛОБАЛЬНЫЕ ФУНКЦИИ
+========================= */
 
-initHeroSlider();
+window.addToCart = addToCart;
+window.increaseCartItem = increaseCartItem;
+window.decreaseCartItem = decreaseCartItem;
+
+/* =========================
+   СТАРТ
+========================= */
+
+loadProducts();
+updateCartCount();
+initHeroSlider();<article class="product-card"></article>

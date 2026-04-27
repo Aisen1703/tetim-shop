@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Товар — TETIM</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div id="header"></div>
+
+  <main class="container product-page">
+    <div class="product-breadcrumbs">
+      <a href="index.html">Главная</a>
+      <span>›</span>
+      <a href="catalog.html">Каталог</a>
+      <span>›</span>
+      <span id="product-breadcrumb-name">Товар</span>
+    </div>
+
+    <section class="product-detail-layout">
+      <div class="product-detail-gallery">
+        <div class="product-main-image-wrap">
+          <img id="product-image" src="" alt="" class="product-main-image" />
+        </div>
+      </div>
+
+      <div class="product-detail-info">
+        <div id="product-brand" class="product-detail-brand">TETIM</div>
+
+        <h1 id="product-title">Название товара</h1>
+
+        <div class="product-detail-rating">
+          <span>★★★★★</span>
+          <small>4.8 · 24 отзыва</small>
+        </div>
+
+        <div id="product-price" class="product-detail-price">0 ₽</div>
+
+        <div class="product-detail-section">
+          <div class="product-detail-label">Размеры</div>
+          <div id="product-sizes" class="product-size-list"></div>
+        </div>
+
+        <div class="product-detail-section">
+          <div class="product-detail-label">Количество</div>
+          <div id="product-cart-action"></div>
+        </div>
+
+        <div class="product-detail-delivery">
+          <strong>Доставка по Якутску</strong>
+          <p>Можно оформить заказ онлайн или связаться с магазином для уточнения наличия.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="product-detail-bottom">
+      <div class="product-accordion-row">
+        <h2>Описание</h2>
+        <p id="product-description"></p>
+      </div>
+
+      <div class="product-accordion-row">
+        <h2>Характеристики</h2>
+        <div class="product-characteristics">
+          <div>
+            <span>Категория</span>
+            <strong id="product-category">—</strong>
+          </div>
+          <div>
+            <span>Размеры</span>
+            <strong id="product-characteristic-sizes">—</strong>
+          </div>
+          <div>
+            <span>Бренд</span>
+            <strong>TETIM</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="header.js"></script>
+  <script src="footer.js"></script>
+  <script src="product.js"></script>
+</body>
+</html>

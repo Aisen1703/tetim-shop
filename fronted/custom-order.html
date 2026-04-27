@@ -11,147 +11,179 @@
   <div id="header"></div>
 
   <main class="container custom-order-page">
+
     <section class="custom-hero">
       <div class="custom-hero-content">
         <div class="hero-label">Индивидуальный пошив</div>
-        <h1>Индивидуальный заказ для команд, клубов и брендов</h1>
+        <h1>Индивидуальный заказ</h1>
         <p>
-          Разрабатываем дизайн, подбираем материалы, шьём партии под ваш проект.
-          Подходит для спорта, мероприятий, мерча и корпоративной формы.
+          Добавьте несколько изделий в расчёт: футболки, шорты, костюмы, поло, ветровки и аксессуары.
+          Сайт сразу покажет стоимость каждой позиции и общую сумму.
         </p>
 
         <div class="custom-hero-pills">
           <span class="feature-pill">Сублимационная печать</span>
           <span class="feature-pill">Индивидуальный дизайн</span>
-          <span class="feature-pill">Детские, подростковые и взрослые размеры</span>
+          <span class="feature-pill">Командная форма</span>
         </div>
       </div>
 
       <div class="custom-hero-card">
-        <h3>Что входит</h3>
-        <ul class="custom-check-list">
-          <li>Подбор модели и материала</li>
-          <li>Индивидуальный дизайн</li>
-          <li>Просчёт тиража по количеству</li>
-          <li>Консультация по срокам</li>
-        </ul>
-
-        <a href="#custom-order-form" class="btn btn-dark full-width">Оставить заявку</a>
+        <h3>Контакты</h3>
+        <p><strong>Телефон:</strong> +7 (999) 060-00-75</p>
+        <p><strong>Адрес:</strong> ул. Дежнева, д. 30</p>
+        <p><strong>Опыт:</strong> более 8 лет на рынке</p>
       </div>
     </section>
+
+    <section class="custom-order-rules-section">
+  <div class="custom-order-rules-card">
+    <div class="custom-order-rules-image">
+      <img src="assets/custom-team-banner.jpg" alt="Пошив спортивной одежды TETIM" />
+    </div>
+
+    <div class="custom-order-rules-content">
+      <div class="hero-label">Правила работы с заказами</div>
+
+      <h2>Перед оформлением заказа</h2>
+
+      <div class="custom-order-rules-list">
+        <div class="custom-order-rule">
+          <span>01</span>
+          <p>Мы работаем только по <strong>100% предоплате</strong>.</p>
+        </div>
+
+        <div class="custom-order-rule">
+          <span>02</span>
+          <p>На каждом своём изделии оставляем фирменный логотип <strong>«Тэтим»</strong>.</p>
+        </div>
+
+        <div class="custom-order-rule">
+          <span>03</span>
+          <p>
+            Макет дизайна разрабатывается в порядке очереди после оформления заказа.
+            Цвет на макете и в реальной жизни может немного отличаться.
+          </p>
+        </div>
+
+        <div class="custom-order-rule">
+          <span>04</span>
+          <p>
+            Все изделия мы шьём по своей размерной таблице, поэтому просим снимать мерки
+            по указанной таблице с пошаговой инструкцией.
+          </p>
+        </div>
+
+        <div class="custom-order-rule">
+          <span>05</span>
+          <p>
+            Заказ будет готов в обговоренную дату в течение рабочего времени:
+            <strong>с 10:00 до 20:00</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="custom-order-rules-final">
+        Если вас всё устраивает, можем перейти к оформлению заказа :)
+      </div>
+    </div>
+  </div>
+</section>
 
     <section class="section">
-      <div class="section-title-row">
-        <h2>Популярные позиции и цены</h2>
-      </div>
+      <div class="card-lite custom-calculator">
+        <h2>Рассчитать стоимость</h2>
 
-      <div class="price-note-box">
-        Цены зависят от тиража. В прайсе используются диапазоны:
-        <strong>1–9 шт.</strong>, <strong>10–29 шт.</strong>, <strong>30–49 шт.</strong>, <strong>от 50 шт.</strong>
-      </div>
+        <div class="custom-calc-grid">
+          <label>
+            <span>Товар</span>
+            <select id="calc-product"></select>
+          </label>
 
-      <div class="custom-price-grid">
-        <article class="price-card">
-          <div class="price-card-top">
-            <span class="price-badge">Футболки</span>
-            <h3>Футболка (ложная сетка)</h3>
+          <label>
+            <span>Категория</span>
+            <select id="calc-group">
+              <option value="adult">Взрослые</option>
+              <option value="teen">Подростки</option>
+              <option value="kids">Детские</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Количество</span>
+            <input type="number" id="calc-qty" min="1" value="1" />
+          </label>
+
+          <button type="button" class="btn btn-dark" id="add-position-btn">
+            Добавить позицию
+          </button>
+        </div>
+
+        <div class="calc-result">
+          <div>
+            <span>Цена за 1 шт.</span>
+            <strong id="calc-price">0 ₽</strong>
           </div>
-          <p>Сублимационная печать, индивидуальный дизайн возможен.</p>
-          <div class="price-main">от 1690 ₽</div>
-          <div class="price-range">1–9 шт.: до 1990 ₽</div>
-        </article>
 
-        <article class="price-card">
-          <div class="price-card-top">
-            <span class="price-badge">Футболки</span>
-            <h3>Футболка (соты)</h3>
+          <div>
+            <span>Сумма позиции</span>
+            <strong id="calc-position-total">0 ₽</strong>
           </div>
-          <p>Сублимационная печать, индивидуальный дизайн возможен.</p>
-          <div class="price-main">от 1890 ₽</div>
-          <div class="price-range">1–9 шт.: до 2190 ₽</div>
-        </article>
+        </div>
 
-        <article class="price-card">
-          <div class="price-card-top">
-            <span class="price-badge">Шорты</span>
-            <h3>Шорты (ложная сетка)</h3>
+        <p class="calc-note">
+          Цена считается по тиражам: 1–9 шт., 10–29 шт., 30–49 шт., от 50 шт.
+        </p>
+
+        <div class="order-list-box">
+          <h3>Выбранные позиции</h3>
+          <div id="selected-items"></div>
+
+          <div class="order-total-row">
+            <span>Общая сумма</span>
+            <strong id="order-total">0 ₽</strong>
           </div>
-          <p>Для взрослых, подростков и детей.</p>
-          <div class="price-main">от 1590 ₽</div>
-          <div class="price-range">1–9 шт.: до 1890 ₽</div>
-        </article>
-
-        <article class="price-card">
-          <div class="price-card-top">
-            <span class="price-badge">Комплекты</span>
-            <h3>Футболка + шорты</h3>
-          </div>
-          <p>Комплект (ложная сетка), сублимационная печать.</p>
-          <div class="price-main">от 3190 ₽</div>
-          <div class="price-range">1–9 шт.: до 3790 ₽</div>
-        </article>
-
-        <article class="price-card">
-          <div class="price-card-top">
-            <span class="price-badge">Спорт</span>
-            <h3>Хоккейка (айс хоккей)</h3>
-          </div>
-          <p>Индивидуальный дизайн возможен.</p>
-          <div class="price-main">от 2690 ₽</div>
-          <div class="price-range">1–9 шт.: до 2990 ₽</div>
-        </article>
-
-        <article class="price-card">
-          <div class="price-card-top">
-            <span class="price-badge">Костюмы</span>
-            <h3>Спортивный костюм (дюспо)</h3>
-          </div>
-          <p>Один из самых востребованных вариантов.</p>
-          <div class="price-main">от 7490 ₽</div>
-          <div class="price-range">1–9 шт.: до 7990 ₽</div>
-        </article>
-
-        <article class="price-card">
-          <div class="price-card-top">
-            <span class="price-badge">Поло</span>
-            <h3>Футболка Поло (соты)</h3>
-          </div>
-          <p>Подходит для команд и корпоративной формы.</p>
-          <div class="price-main">от 2090 ₽</div>
-          <div class="price-range">1–9 шт.: до 2390 ₽</div>
-        </article>
-
-        <article class="price-card">
-          <div class="price-card-top">
-            <span class="price-badge">Аксессуары</span>
-            <h3>Панама</h3>
-          </div>
-          <p>Индивидуальный дизайн возможен.</p>
-          <div class="price-main">от 890 ₽</div>
-          <div class="price-range">1–9 шт.: до 1190 ₽</div>
-        </article>
-      </div>
-
-      <div class="price-note-box">
-        Также в прайсе есть: лонгсливы, поло с длинным рукавом, олимпийки, брюки, свитшоты,
-        бомберы, ветровки, жилеты, хлопковые модели, бейсболки, рюкзаки-мешки, флаги и манишки. :contentReference[oaicite:1]{index=1}
+        </div>
       </div>
     </section>
 
-    <section class="section section-alt">
+    <section class="custom-materials-section">
+  <div class="custom-materials-card">
+    <div class="custom-materials-head">
+      <div class="hero-label">Материалы</div>
+      <h2>Ткани для спортивной формы</h2>
+      <p>Для пошива используем современные полиэфирные трикотажные полотна...</p>
+    </div>
+
+    <div class="custom-materials-grid">
+      <article class="custom-material-card">
+        «Текстэль Ложная сетка 135 Премиум Плюс» (Ячейка) - 100% полиэфирное трикотажное полотно несквозной ячеистой структуры. Материал широко применяется для производства самой разной спортивной одежды. Ложную сетку можно использовать для пошива футбольной, баскетбольной и хоккейной формы, летних футболок, элементов одежды и не только.
+Материал очень эластичный, хорошо тянется во всех направлениях, идеально подходит для сублимационной печати.
+Гигиенические свойства ткани подтверждены экспертным заключением.
+      </article>
+
+      <article class="custom-material-card">
+        Трикотажное полотно Текстэль Сота CoolPass Люкс - 90% ПЭ; 10% Спандекс - полиэфирное трикотажное полотно не сквозной ячеистой структуры, произведенное по уникальной технологии CoolPass, которая позволяет отводить влагу от тела и сохранять его сухим долгое время. Трикотаж плотный и прочный, хорошо растягивается в поперечном направлении.  Основное преимущество данного полотна - это возможность пропускать воздух и отводить влагу. Ничего не будет отвлекать Вас от занятий любимым видом спорта!
+      </article>
+    </div>
+  </div>
+</section>
+
+    <section class="section">
       <div class="custom-order-layout">
         <div class="card-lite">
-          <div class="section-title-row">
-            <h2>Оставить заявку</h2>
-          </div>
+          <h2>Оставить заявку</h2>
 
           <form id="custom-order-form" class="form custom-order-form">
             <input type="text" id="custom-name" placeholder="Ваше имя" required />
             <input type="tel" id="custom-phone" placeholder="Телефон" required />
             <input type="email" id="custom-email" placeholder="Email" />
-            <input type="text" id="custom-product" placeholder="Что нужно пошить? Например: форма, футболки, костюмы" />
-            <input type="number" id="custom-qty" placeholder="Количество изделий" />
-            <textarea id="custom-comment" placeholder="Опишите задачу: материал, дизайн, сроки, размеры"></textarea>
+
+            <textarea id="custom-selected-items" placeholder="Выбранные позиции" readonly></textarea>
+            <input type="text" id="custom-selected-total" placeholder="Итоговая сумма" readonly />
+
+            <textarea id="custom-comment" placeholder="Комментарий: размеры, цвета, сроки, пожелания"></textarea>
+
             <button type="submit" class="btn btn-dark full-width">Отправить заявку</button>
           </form>
 
@@ -159,288 +191,280 @@
         </div>
 
         <div class="card-lite custom-order-side">
-          <h3>Контакты</h3>
-          <p><strong>Телефон:</strong> +7 (999) 060-00-75</p>
-          <p><strong>Адрес:</strong> ул. Дежнева, д. 30</p>
-          <p><strong>Опыт:</strong> более 8 лет на рынке</p>
-
-          <div class="custom-order-side-box">
-            <strong>Размеры</strong>
-            <p>Взрослые: 2XS – 3XL</p>
-            <p>Детские: 98 – 134</p>
-            <p>Подростки: 140 – 176</p>
-          </div>
+          <h3>Размеры</h3>
+          <p>Взрослые: 2XS – 3XL</p>
+          <p>Детские: 98 – 134</p>
+          <p>Подростки: 140 – 176</p>
 
           <div class="custom-order-side-box">
             <strong>Важно</strong>
-            <p>Точная стоимость зависит от модели, материала, дизайна и тиража.</p>
+            <p>Итоговая стоимость может меняться в зависимости от дизайна, материалов и дополнительных услуг.</p>
           </div>
         </div>
       </div>
     </section>
-    <section class="section section-alt">
-  <div class="custom-order-layout">
-    <div class="card-lite">
-      <div class="section-title-row">
-        <h2>Оставить заявку</h2>
-      </div>
 
-      <form id="custom-order-form" class="form custom-order-form">
-        ...
-      </form>
-
-      <div id="custom-order-message" class="message hidden"></div>
-    </div>
-
-    <div class="card-lite custom-order-side">
-      ...
-    </div>
-  </div>
-</section>
   </main>
 
   <div id="footer"></div>
 
   <script src="header.js"></script>
   <script src="footer.js"></script>
+
   <script>
+    const priceData = {
+      tshirt_mesh: {
+        name: 'Футболка — ложная сетка',
+        adult: [1990, 1890, 1790, 1690],
+        kids: [1790, 1690, 1590, 1490],
+        teen: [1890, 1790, 1690, 1590]
+      },
+      tshirt_honey: {
+        name: 'Футболка — соты',
+        adult: [2190, 2090, 1990, 1890],
+        kids: [1990, 1890, 1790, 1690],
+        teen: [2090, 1990, 1890, 1790]
+      },
+      shorts_mesh: {
+        name: 'Шорты — ложная сетка',
+        adult: [1890, 1790, 1690, 1590],
+        kids: [1690, 1590, 1490, 1390],
+        teen: [1790, 1690, 1590, 1490]
+      },
+      shorts_honey: {
+        name: 'Шорты — соты',
+        adult: [2090, 1990, 1890, 1790],
+        kids: [1890, 1790, 1690, 1590],
+        teen: [1990, 1890, 1790, 1690]
+      },
+      kit_mesh: {
+        name: 'Комплект футболка + шорты — ложная сетка',
+        adult: [3790, 3590, 3390, 3190],
+        kids: [3390, 3190, 2990, 2790],
+        teen: [3590, 3390, 3190, 2990]
+      },
+      kit_honey: {
+        name: 'Комплект футболка + шорты — соты',
+        adult: [4190, 3990, 3790, 3590],
+        kids: [3790, 3590, 3390, 3190],
+        teen: [3990, 3790, 3590, 3390]
+      },
+      hockey: {
+        name: 'Хоккейка',
+        adult: [2990, 2890, 2790, 2690],
+        kids: [2790, 2690, 2590, 2490],
+        teen: [2890, 2790, 2690, 2590]
+      },
+      polo_mesh: {
+        name: 'Футболка Поло — ложная сетка',
+        adult: [2190, 2090, 1990, 1890],
+        kids: [1990, 1890, 1790, 1690],
+        teen: [2090, 1990, 1890, 1790]
+      },
+      polo_honey: {
+        name: 'Футболка Поло — соты',
+        adult: [2390, 2290, 2190, 2090],
+        kids: [2190, 2090, 1990, 1890],
+        teen: [2290, 2190, 2090, 1990]
+      },
+      longsleeve_mesh: {
+        name: 'Лонгслив — ложная сетка',
+        adult: [2390, 2290, 2190, 2090],
+        kids: [2190, 2090, 1990, 1890],
+        teen: [2290, 2190, 2090, 1990]
+      },
+      longsleeve_honey: {
+        name: 'Лонгслив — соты',
+        adult: [2590, 2490, 2390, 2290],
+        kids: [2390, 2290, 2190, 2090],
+        teen: [2490, 2390, 2290, 2190]
+      },
+      tracksuit: {
+        name: 'Спортивный костюм — дюспо',
+        adult: [7990, 7790, 7690, 7490],
+        kids: [6990, 6890, 6790, 6690],
+        teen: [7390, 7290, 7190, 7090]
+      },
+      windbreaker: {
+        name: 'Ветровка — дюспо',
+        adult: [4890, 4790, 4690, 4590],
+        kids: [4390, 4290, 4190, 4090],
+        teen: [4590, 4490, 4390, 4290]
+      },
+      vest: {
+        name: 'Жилет — дюспо с синтепоном',
+        adult: [4990, 4890, 4790, 4690],
+        kids: [4490, 4390, 4290, 4190],
+        teen: [4690, 4590, 4490, 4390]
+      },
+      panama: {
+        name: 'Панама',
+        adult: [1190, 1090, 990, 890],
+        kids: [1190, 1090, 990, 890],
+        teen: [1190, 1090, 990, 890]
+      },
+      backpack: {
+        name: 'Рюкзак-мешок',
+        adult: [1190, 1090, 990, 890],
+        kids: [1190, 1090, 990, 890],
+        teen: [1190, 1090, 990, 890]
+      },
+      flag: {
+        name: 'Флаг',
+        adult: [1490, 1390, 1290, 1190],
+        kids: [1490, 1390, 1290, 1190],
+        teen: [1490, 1390, 1290, 1190]
+      }
+    };
+
+    let selectedItems = [];
+
+    const productEl = document.getElementById('calc-product');
+    const groupEl = document.getElementById('calc-group');
+    const qtyEl = document.getElementById('calc-qty');
+    const addBtn = document.getElementById('add-position-btn');
+
+    const priceEl = document.getElementById('calc-price');
+    const positionTotalEl = document.getElementById('calc-position-total');
+
+    const selectedItemsEl = document.getElementById('selected-items');
+    const orderTotalEl = document.getElementById('order-total');
+
+    const selectedItemsInput = document.getElementById('custom-selected-items');
+    const selectedTotalInput = document.getElementById('custom-selected-total');
+
     const form = document.getElementById('custom-order-form');
     const message = document.getElementById('custom-order-message');
 
+    function initProductOptions() {
+      productEl.innerHTML = Object.entries(priceData).map(([key, item]) => `
+        <option value="${key}">${item.name}</option>
+      `).join('');
+    }
+
+    function formatPrice(value) {
+      return Number(value).toLocaleString('ru-RU') + ' ₽';
+    }
+
+    function getPriceIndex(qty) {
+      if (qty >= 50) return 3;
+      if (qty >= 30) return 2;
+      if (qty >= 10) return 1;
+      return 0;
+    }
+
+    function getGroupName(group) {
+      if (group === 'adult') return 'Взрослые';
+      if (group === 'teen') return 'Подростки';
+      if (group === 'kids') return 'Детские';
+      return '';
+    }
+
+    function getCurrentPosition() {
+      const productKey = productEl.value;
+      const group = groupEl.value;
+      const qty = Math.max(1, Number(qtyEl.value || 1));
+
+      const product = priceData[productKey];
+      const price = product[group][getPriceIndex(qty)];
+      const total = price * qty;
+
+      return {
+        id: Date.now(),
+        productKey,
+        productName: product.name,
+        group,
+        groupName: getGroupName(group),
+        qty,
+        price,
+        total
+      };
+    }
+
+    function updateCurrentCalc() {
+      const item = getCurrentPosition();
+      priceEl.textContent = formatPrice(item.price);
+      positionTotalEl.textContent = formatPrice(item.total);
+    }
+
+    function addPosition() {
+      const item = getCurrentPosition();
+      selectedItems.push(item);
+      renderSelectedItems();
+    }
+
+    function removePosition(id) {
+      selectedItems = selectedItems.filter(item => item.id !== id);
+      renderSelectedItems();
+    }
+
+    function renderSelectedItems() {
+      if (!selectedItems.length) {
+        selectedItemsEl.innerHTML = '<div class="empty-box">Позиции пока не добавлены</div>';
+      } else {
+        selectedItemsEl.innerHTML = selectedItems.map((item, index) => `
+          <div class="selected-order-item">
+            <div>
+              <strong>${index + 1}. ${item.productName}</strong>
+              <p>${item.groupName} · ${item.qty} шт. · ${formatPrice(item.price)} за 1 шт.</p>
+            </div>
+
+            <div class="selected-order-item-right">
+              <strong>${formatPrice(item.total)}</strong>
+              <button type="button" onclick="removePosition(${item.id})">Удалить</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const total = selectedItems.reduce((sum, item) => sum + item.total, 0);
+      orderTotalEl.textContent = formatPrice(total);
+      selectedTotalInput.value = formatPrice(total);
+
+      selectedItemsInput.value = selectedItems.map((item, index) => {
+        return `${index + 1}. ${item.productName} / ${item.groupName} / ${item.qty} шт. / ${formatPrice(item.price)} за 1 шт. / сумма ${formatPrice(item.total)}`;
+      }).join('\n');
+    }
+
+    productEl.addEventListener('change', updateCurrentCalc);
+    groupEl.addEventListener('change', updateCurrentCalc);
+    qtyEl.addEventListener('input', updateCurrentCalc);
+    addBtn.addEventListener('click', addPosition);
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+
+      if (!selectedItems.length) {
+        message.textContent = 'Добавьте хотя бы одну позицию в заказ.';
+        message.classList.remove('hidden');
+        message.style.background = '#fde7e7';
+        return;
+      }
+
       message.textContent = 'Заявка отправлена. Мы свяжемся с вами для уточнения деталей.';
       message.classList.remove('hidden');
+      message.style.background = '#e6f7eb';
+
       form.reset();
+      selectedItems = [];
+      qtyEl.value = 1;
+      updateCurrentCalc();
+      renderSelectedItems();
     });
+
+    initProductOptions();
+    updateCurrentCalc();
+    renderSelectedItems();
+
+    window.removePosition = removePosition;
   </script>
-  <script>
-  const PRICE_DATA = {
-    footballka_setka: {
-      adult: [1990, 1890, 1790, 1690],
-      child: [1790, 1690, 1590, 1490],
-      teen:  [1890, 1790, 1690, 1590]
-    },
-    footballka_soty: {
-      adult: [2190, 2090, 1990, 1890],
-      child: [1990, 1890, 1790, 1690],
-      teen:  [2090, 1990, 1890, 1790]
-    },
-    shorty_setka: {
-      adult: [1890, 1790, 1690, 1590],
-      child: [1690, 1590, 1490, 1390],
-      teen:  [1790, 1690, 1590, 1490]
-    },
-    shorty_soty: {
-      adult: [2090, 1990, 1890, 1790],
-      child: [1890, 1790, 1690, 1590],
-      teen:  [1990, 1890, 1790, 1690]
-    },
-    komplekt_setka: {
-      adult: [3790, 3590, 3390, 3190],
-      child: [3390, 3190, 2990, 2790],
-      teen:  [3590, 3390, 3190, 2990]
-    },
-    komplekt_soty: {
-      adult: [4190, 3990, 3790, 3590],
-      child: [3790, 3590, 3390, 3190],
-      teen:  [3990, 3790, 3590, 3390]
-    },
-    hockey: {
-      adult: [2990, 2890, 2790, 2690],
-      child: [2790, 2690, 2590, 2490],
-      teen:  [2890, 2790, 2690, 2590]
-    },
-    shorty_duspo: {
-      adult: [2390, 2290, 2190, 2090],
-      child: [2190, 2090, 1990, 1890],
-      teen:  [2290, 2190, 2090, 1990]
-    },
-    polo_soty: {
-      adult: [2390, 2290, 2190, 2090],
-      child: [2190, 2090, 1990, 1890],
-      teen:  [2290, 2190, 2090, 1990]
-    },
-    polo_setka: {
-      adult: [2190, 2090, 1990, 1890],
-      child: [1990, 1890, 1790, 1690],
-      teen:  [2090, 1990, 1890, 1790]
-    },
-    polo_long_soty: {
-      adult: [2790, 2690, 2590, 2490],
-      child: [2590, 2490, 2390, 2290],
-      teen:  [2690, 2590, 2490, 2390]
-    },
-    polo_long_setka: {
-      adult: [2590, 2490, 2390, 2290],
-      child: [2390, 2290, 2190, 2090],
-      teen:  [2490, 2390, 2290, 2190]
-    },
-    longsleeve_setka: {
-      adult: [2390, 2290, 2190, 2090],
-      child: [2190, 2090, 1990, 1890],
-      teen:  [2290, 2190, 2090, 1990]
-    },
-    longsleeve_soty: {
-      adult: [2590, 2490, 2390, 2290],
-      child: [2390, 2290, 2190, 2090],
-      teen:  [2490, 2390, 2290, 2190]
-    },
-    kostyum_duspo: {
-      adult: [7990, 7790, 7690, 7490],
-      child: [6990, 6890, 6790, 6690],
-      teen:  [7390, 7290, 7190, 7090]
-    },
-    kostyum_brash: {
-      adult: [8590, 8390, 8290, 8190],
-      child: [7790, 7690, 7590, 7490],
-      teen:  [8190, 8090, 7990, 7890]
-    },
-    olymp_duspo: {
-      adult: [4690, 4590, 4490, 4390],
-      child: [4190, 4090, 3990, 3890],
-      teen:  [4390, 4290, 4190, 4090]
-    },
-    bryuki_duspo: {
-      adult: [3490, 3390, 3290, 3190],
-      child: [2890, 2790, 2690, 2590],
-      teen:  [3190, 3090, 2990, 2890]
-    },
-    svitshot_brash: {
-      adult: [3790, 3690, 3590, 3490],
-      child: [3290, 3190, 3090, 2990],
-      teen:  [3490, 3390, 3290, 3190]
-    },
-    bomber_brash: {
-      adult: [4990, 4890, 4790, 4690],
-      child: [4490, 4390, 4290, 4190],
-      teen:  [4690, 4590, 4490, 4390]
-    },
-    vetrovka_milky: {
-      adult: [4790, 4690, 4590, 4490],
-      child: [4290, 4190, 4090, 3990],
-      teen:  [4490, 4390, 4290, 4190]
-    },
-    vetrovka_duspo: {
-      adult: [4890, 4790, 4690, 4590],
-      child: [4390, 4290, 4190, 4090],
-      teen:  [4590, 4490, 4390, 4290]
-    },
-    jilet_duspo_sintepon: {
-      adult: [4990, 4890, 4790, 4690],
-      child: [4490, 4390, 4290, 4190],
-      teen:  [4690, 4590, 4490, 4390]
-    },
-    jilet_milky_sintepon: {
-      adult: [4890, 4790, 4690, 4590],
-      child: [4390, 4290, 4190, 4090],
-      teen:  [4590, 4490, 4390, 4290]
-    },
-    jilet_duspo_no: {
-      adult: [4490, 4390, 4290, 4190],
-      child: [3990, 3890, 3790, 3690],
-      teen:  [4190, 4090, 3990, 3890]
-    },
-    jilet_milky_no: {
-      adult: [4390, 4290, 4190, 4090],
-      child: [3890, 3790, 3690, 3590],
-      teen:  [4090, 3990, 3890, 3790]
-    },
-    footballka_hlopok: {
-      adult: [2490, 2390, 2290, 2190],
-      child: [2290, 2190, 2090, 1990],
-      teen:  [2390, 2290, 2190, 2090]
-    },
-    shorty_hlopok: {
-      adult: [2490, 2390, 2290, 2190],
-      child: [2290, 2190, 2090, 1990],
-      teen:  [2390, 2290, 2190, 2090]
-    },
-    kostyum_hlopok: {
-      adult: [6590, 6490, 6390, 6290],
-      child: [6390, 6290, 6190, 6090],
-      teen:  [6490, 6390, 6290, 6190]
-    },
-    svitshot_hlopok: {
-      adult: [3790, 3690, 3590, 3490],
-      child: [3590, 3490, 3390, 3290],
-      teen:  [3690, 3590, 3490, 3390]
-    },
-    panama: {
-      adult: [1190, 1090, 990, 890],
-      child: [1190, 1090, 990, 890],
-      teen:  [1190, 1090, 990, 890]
-    },
-    baseball: {
-      adult: [990, 890, 790, 790],
-      child: [990, 890, 790, 790],
-      teen:  [990, 890, 790, 790]
-    },
-    bag: {
-      adult: [1190, 1090, 990, 890],
-      child: [1190, 1090, 990, 890],
-      teen:  [1190, 1090, 990, 890]
-    },
-    flag: {
-      adult: [1490, 1390, 1290, 1190],
-      child: [1490, 1390, 1290, 1190],
-      teen:  [1490, 1390, 1290, 1190]
-    },
-    manishka: {
-      adult: [1790, 1690, 1590, 1490],
-      child: [1590, 1490, 1390, 1290],
-      teen:  [1690, 1590, 1490, 1390]
-    }
-  };
+<div id="footer"></div>
 
-  function getTierIndex(qty) {
-    if (qty >= 50) return 3;
-    if (qty >= 30) return 2;
-    if (qty >= 10) return 1;
-    return 0;
-  }
+<div id="auth-modal-root"></div>
 
-  function formatPrice(value) {
-    return `${Number(value).toLocaleString('ru-RU')} ₽`;
-  }
-
-  function calculatePrice() {
-    const product = document.getElementById('calc-product').value;
-    const sizeGroup = document.getElementById('calc-size-group').value;
-    const qty = Number(document.getElementById('calc-qty').value || 0);
-
-    const unitEl = document.getElementById('calc-unit-price');
-    const qtyEl = document.getElementById('calc-qty-view');
-    const totalEl = document.getElementById('calc-total-price');
-
-    if (!product || !qty || !PRICE_DATA[product]) {
-      unitEl.textContent = '—';
-      qtyEl.textContent = '—';
-      totalEl.textContent = '—';
-      return;
-    }
-
-    const tierIndex = getTierIndex(qty);
-    const unitPrice = PRICE_DATA[product][sizeGroup][tierIndex];
-    const totalPrice = unitPrice * qty;
-
-    unitEl.textContent = formatPrice(unitPrice);
-    qtyEl.textContent = `${qty} шт.`;
-    totalEl.textContent = formatPrice(totalPrice);
-  }
-
-  document.getElementById('calc-product').addEventListener('change', calculatePrice);
-  document.getElementById('calc-size-group').addEventListener('change', calculatePrice);
-  document.getElementById('calc-qty').addEventListener('input', calculatePrice);
-
-  document.getElementById('price-calculator').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const message = document.getElementById('custom-order-message');
-    message.textContent = 'Заявка отправлена. Мы свяжемся с вами для уточнения деталей.';
-    message.classList.remove('hidden');
-  });
-
-  calculatePrice();
-</script>
+<script src="header.js"></script>
+<script src="auth-modal.js"></script>
+<script src="auth-modal-loader.js"></script>
+<script src="footer.js"></script>
 </body>
 </html>
